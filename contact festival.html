@@ -1,0 +1,1416 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Prospection Festivals Alternatifs — Europe</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+	<style>
+		/* ── Tokens ────────────────────────────────────────────────────── */
+		:root {
+			--bg:          #f0f4f1;
+			--surface:     #ffffff;
+			--surface2:    #f7faf8;
+			--ink:         #12211a;
+			--ink2:        #3d544a;
+			--muted:       #7a9085;
+			--line:        #dde6e2;
+			--ok:          #1a9455;
+			--warn:        #c97d00;
+			--bad:         #c0364a;
+			--brand:       #0e6b58;
+			--brand-h:     #0b5747;
+			--brand-soft:  #e0f4ee;
+			--accent:      #f59e0b;
+			--shadow-sm:   0 1px 4px rgba(0,0,0,.07);
+			--shadow:      0 4px 16px rgba(0,0,0,.09);
+			--shadow-lg:   0 12px 40px rgba(0,0,0,.14);
+			--radius-sm:   8px;
+			--radius:      14px;
+			--radius-lg:   20px;
+			--transition:  .15s ease;
+			--font:        "Inter", system-ui, sans-serif;
+		}
+
+		[data-theme="dark"] {
+			--bg:          #0e1712;
+			--surface:     #182419;
+			--surface2:    #1e2d22;
+			--ink:         #e8f0eb;
+			--ink2:        #afc5b7;
+			--muted:       #6a8a78;
+			--line:        #2a3d31;
+			--brand-soft:  #0c2e22;
+			--shadow-sm:   0 1px 4px rgba(0,0,0,.3);
+			--shadow:      0 4px 16px rgba(0,0,0,.4);
+			--shadow-lg:   0 12px 40px rgba(0,0,0,.6);
+		}
+
+		/* ── Reset ─────────────────────────────────────────────────────── */
+		*, *::before, *::after { box-sizing: border-box; }
+		body {
+			margin: 0;
+			font-family: var(--font);
+			background: var(--bg);
+			color: var(--ink);
+			line-height: 1.5;
+			transition: background var(--transition), color var(--transition);
+		}
+
+		/* ── Header ────────────────────────────────────────────────────── */
+		.header {
+			background: linear-gradient(135deg, var(--brand) 0%, #1a8d72 60%, #2baf8c 100%);
+			color: #fff;
+			padding: 0 24px;
+		}
+		.header-inner {
+			max-width: 1400px;
+			margin: 0 auto;
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			padding: 18px 0;
+			flex-wrap: wrap;
+		}
+		.header-logo {
+			width: 48px; height: 48px;
+			background: rgba(255,255,255,.18);
+			border-radius: 14px;
+			display: grid;
+			place-items: center;
+			font-size: 1.6rem;
+			flex-shrink: 0;
+		}
+		.header-title { flex: 1; min-width: 200px; }
+		.header-title h1 {
+			margin: 0 0 2px;
+			font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+			font-weight: 800;
+			letter-spacing: -.3px;
+		}
+		.header-title p {
+			margin: 0;
+			opacity: .82;
+			font-size: .88rem;
+		}
+		.header-actions {
+			display: flex;
+			gap: 8px;
+			align-items: center;
+			flex-wrap: wrap;
+		}
+		.badge-next {
+			background: rgba(255,255,255,.18);
+			border: 1px solid rgba(255,255,255,.35);
+			padding: 7px 14px;
+			border-radius: 999px;
+			font-size: .82rem;
+			font-weight: 700;
+			white-space: nowrap;
+		}
+		.btn-icon {
+			background: rgba(255,255,255,.15);
+			border: 1px solid rgba(255,255,255,.3);
+			color: #fff;
+			border-radius: 10px;
+			padding: 8px 14px;
+			font-size: .84rem;
+			font-weight: 600;
+			cursor: pointer;
+			transition: background var(--transition);
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+		}
+		.btn-icon:hover { background: rgba(255,255,255,.25); }
+
+		/* ── Layout ────────────────────────────────────────────────────── */
+		.wrap {
+			max-width: 1400px;
+			margin: 0 auto;
+			padding: 24px 20px 40px;
+		}
+		.layout {
+			display: grid;
+			grid-template-columns: 300px 1fr;
+			gap: 20px;
+			align-items: start;
+		}
+
+		/* ── Cards ─────────────────────────────────────────────────────── */
+		.card {
+			background: var(--surface);
+			border: 1px solid var(--line);
+			border-radius: var(--radius);
+			box-shadow: var(--shadow);
+			transition: background var(--transition), border-color var(--transition);
+		}
+		.card-body { padding: 18px; }
+
+		/* ── Sidebar form ───────────────────────────────────────────────── */
+		.sidebar-head {
+			padding: 16px 18px 12px;
+			border-bottom: 1px solid var(--line);
+			font-weight: 700;
+			font-size: .97rem;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			color: var(--brand);
+		}
+		.sidebar-body {
+			padding: 14px 16px 18px;
+			display: grid;
+			gap: 11px;
+		}
+		.field label {
+			display: block;
+			font-size: .79rem;
+			font-weight: 600;
+			color: var(--muted);
+			text-transform: uppercase;
+			letter-spacing: .04em;
+			margin-bottom: 5px;
+		}
+		.field input,
+		.field select,
+		.field textarea {
+			width: 100%;
+			background: var(--surface2);
+			border: 1px solid var(--line);
+			border-radius: var(--radius-sm);
+			padding: 9px 11px;
+			color: var(--ink);
+			font: inherit;
+			font-size: .9rem;
+			transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+		}
+		.field input:focus,
+		.field select:focus,
+		.field textarea:focus {
+			outline: none;
+			border-color: var(--brand);
+			box-shadow: 0 0 0 3px rgba(14,107,88,.15);
+		}
+		.field textarea { min-height: 72px; resize: vertical; }
+		.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+		.form-actions {
+			display: flex;
+			gap: 8px;
+			padding: 0 16px 16px;
+		}
+
+		/* ── Buttons ────────────────────────────────────────────────────── */
+		.btn {
+			border: 0;
+			border-radius: 10px;
+			cursor: pointer;
+			padding: 9px 14px;
+			font: inherit;
+			font-size: .88rem;
+			font-weight: 600;
+			transition: transform .08s ease, background var(--transition), box-shadow var(--transition);
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+		}
+		.btn:active { transform: translateY(1px); }
+		.btn-primary {
+			background: var(--brand);
+			color: #fff;
+			box-shadow: 0 2px 8px rgba(14,107,88,.3);
+			flex: 1;
+		}
+		.btn-primary:hover { background: var(--brand-h); }
+		.btn-ghost {
+			background: var(--surface2);
+			color: var(--ink2);
+			border: 1px solid var(--line);
+		}
+		.btn-ghost:hover { background: var(--line); }
+		.btn-danger {
+			background: #fce8eb;
+			color: #8f1f2c;
+			border: 1px solid #f4c4cb;
+		}
+		[data-theme="dark"] .btn-danger { background: #3d1219; color: #f08090; border-color: #5a1d27; }
+
+		/* ── KPI strip ──────────────────────────────────────────────────── */
+		.kpis {
+			display: grid;
+			grid-template-columns: repeat(5, 1fr);
+			gap: 10px;
+			margin-bottom: 16px;
+		}
+		.kpi {
+			background: var(--surface);
+			border: 1px solid var(--line);
+			border-radius: var(--radius-sm);
+			padding: 13px 14px;
+			box-shadow: var(--shadow-sm);
+			transition: background var(--transition), border-color var(--transition);
+		}
+		.kpi-label {
+			font-size: .74rem;
+			text-transform: uppercase;
+			letter-spacing: .05em;
+			color: var(--muted);
+			font-weight: 600;
+			margin-bottom: 4px;
+		}
+		.kpi-value {
+			font-size: 1.55rem;
+			font-weight: 800;
+			line-height: 1;
+		}
+		.kpi-urgent {
+			border-color: #f4c4cb;
+			background: #fff5f7;
+		}
+		.kpi-urgent .kpi-value { color: var(--bad); }
+		[data-theme="dark"] .kpi-urgent { background: #3d0a10; border-color: #5a1520; }
+
+		/* ── Toolbar ────────────────────────────────────────────────────── */
+		.toolbar {
+			display: flex;
+			gap: 8px;
+			flex-wrap: wrap;
+			margin-bottom: 12px;
+			align-items: center;
+		}
+		.toolbar input,
+		.toolbar select {
+			background: var(--surface);
+			border: 1px solid var(--line);
+			border-radius: var(--radius-sm);
+			padding: 9px 12px;
+			color: var(--ink);
+			font: inherit;
+			font-size: .88rem;
+			transition: border-color var(--transition), background var(--transition);
+		}
+		.toolbar input { flex: 1; min-width: 180px; }
+		.toolbar input:focus,
+		.toolbar select:focus { outline: none; border-color: var(--brand); }
+		.toolbar-sep { flex: 1; }
+
+		/* ── Update dates ───────────────────────────────────────────────── */
+		.update-bar {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			flex-wrap: wrap;
+			margin-bottom: 14px;
+			font-size: .83rem;
+		}
+		.update-bar strong { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+		.date-pill {
+			padding: 4px 10px;
+			border-radius: 999px;
+			border: 1px solid var(--line);
+			background: var(--surface2);
+			color: var(--ink2);
+			font-size: .79rem;
+			font-weight: 500;
+		}
+		.date-pill.next {
+			background: var(--brand-soft);
+			border-color: #7dd3c0;
+			color: var(--brand);
+			font-weight: 700;
+		}
+
+		/* ── Table ──────────────────────────────────────────────────────── */
+		.table-wrap {
+			overflow: auto;
+			border: 1px solid var(--line);
+			border-radius: var(--radius);
+			box-shadow: var(--shadow-sm);
+		}
+		table {
+			width: 100%;
+			min-width: 1380px;
+			border-collapse: collapse;
+			background: var(--surface);
+			font-size: .86rem;
+		}
+		thead th {
+			position: sticky;
+			top: 0;
+			background: var(--surface2);
+			border-bottom: 2px solid var(--line);
+			padding: 11px 10px;
+			text-align: left;
+			font-size: .74rem;
+			text-transform: uppercase;
+			letter-spacing: .05em;
+			color: var(--muted);
+			font-weight: 700;
+			white-space: nowrap;
+			z-index: 2;
+			user-select: none;
+		}
+		th.sortable { cursor: pointer; }
+		th.sortable:hover { color: var(--brand); }
+		th .sort-icon { opacity: .35; font-style: normal; margin-left: 3px; }
+		th.sort-asc .sort-icon::after { content: "↑"; opacity: 1; }
+		th.sort-desc .sort-icon::after { content: "↓"; opacity: 1; }
+		th .sort-icon:not(th.sort-asc .sort-icon):not(th.sort-desc .sort-icon)::after { content: "↕"; }
+
+		tbody tr { border-bottom: 1px solid var(--line); transition: background .1s; }
+		tbody tr:last-child { border-bottom: 0; }
+		tbody tr:hover { background: var(--surface2); }
+		tbody tr.editing-row { background: var(--brand-soft) !important; }
+		td {
+			padding: 10px;
+			vertical-align: middle;
+			color: var(--ink2);
+		}
+		td strong { color: var(--ink); }
+
+		/* ── Chips / Tags ───────────────────────────────────────────────── */
+		.chip {
+			display: inline-block;
+			padding: 3px 9px;
+			border-radius: 999px;
+			font-size: .75rem;
+			font-weight: 700;
+			white-space: nowrap;
+			border: 1px solid transparent;
+		}
+		.s-a { background: #dcf5e8; color: #166534; border-color: #a7e6c0; }
+		.s-b { background: #fef9c3; color: #854d0e; border-color: #fde68a; }
+		.s-c { background: #e0f2fe; color: #075985; border-color: #bae6fd; }
+		.s-d { background: #ffe4e6; color: #9f1239; border-color: #fda4af; }
+		.s-e { background: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+		[data-theme="dark"] .s-a { background: #052e16; border-color: #166534; color: #86efac; }
+		[data-theme="dark"] .s-b { background: #422006; border-color: #854d0e; color: #fde68a; }
+		[data-theme="dark"] .s-c { background: #082f49; border-color: #075985; color: #bae6fd; }
+		[data-theme="dark"] .s-d { background: #4c0519; border-color: #9f1239; color: #fda4af; }
+		[data-theme="dark"] .s-e { background: #2e1065; border-color: #5b21b6; color: #c4b5fd; }
+
+		.tag {
+			display: inline-block;
+			background: var(--surface2);
+			border: 1px solid var(--line);
+			color: var(--ink2);
+			padding: 2px 7px;
+			border-radius: 999px;
+			font-size: .72rem;
+			font-weight: 600;
+			margin: 1px;
+		}
+
+		/* ── Link buttons in table ──────────────────────────────────────── */
+		.ilink {
+			display: inline-flex;
+			align-items: center;
+			gap: 4px;
+			padding: 4px 9px;
+			border-radius: 7px;
+			border: 1px solid var(--line);
+			background: var(--surface2);
+			color: var(--brand);
+			text-decoration: none;
+			font-size: .78rem;
+			font-weight: 600;
+			white-space: nowrap;
+			transition: background var(--transition);
+			margin: 1px;
+		}
+		.ilink:hover { background: var(--brand-soft); border-color: #7dd3c0; }
+		.ilink-ig { color: #c13584; border-color: #f4c4db; }
+		.ilink-ig:hover { background: #fff0f7; }
+		.ilink-fb { color: #1877f2; border-color: #bedafe; }
+		.ilink-fb:hover { background: #f0f6ff; }
+		[data-theme="dark"] .ilink-ig:hover { background: #2a0518; }
+		[data-theme="dark"] .ilink-fb:hover { background: #051830; }
+
+		/* ── Alert dot ──────────────────────────────────────────────────── */
+		.alert-dot {
+			display: inline-block;
+			width: 8px; height: 8px;
+			background: #e03a3a;
+			border-radius: 50%;
+			margin-right: 5px;
+			vertical-align: middle;
+			animation: pulse 1.4s infinite;
+		}
+		@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.3; } }
+
+		/* ── Score bar ──────────────────────────────────────────────────── */
+		.score-bar { display: flex; gap: 3px; align-items: center; }
+		.score-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+		.score-dot.on { background: var(--brand); }
+
+		/* ── Row actions ────────────────────────────────────────────────── */
+		.row-actions { display: flex; gap: 5px; }
+		.act-btn {
+			border: 1px solid var(--line);
+			background: var(--surface2);
+			color: var(--ink2);
+			border-radius: 7px;
+			padding: 5px 9px;
+			font-size: .78rem;
+			font-weight: 600;
+			cursor: pointer;
+			transition: background var(--transition);
+		}
+		.act-btn:hover { background: var(--line); }
+		.act-btn-view { color: var(--brand); border-color: #a7d9d0; }
+		.act-btn-view:hover { background: var(--brand-soft); }
+		.act-btn-del { color: var(--bad); border-color: #f4c4cb; }
+		.act-btn-del:hover { background: #fce8eb; }
+		[data-theme="dark"] .act-btn-del:hover { background: #3d0a10; }
+
+		/* ── Modals ─────────────────────────────────────────────────────── */
+		.modal-overlay {
+			display: none;
+			position: fixed;
+			inset: 0;
+			background: rgba(0,0,0,.55);
+			z-index: 1000;
+			align-items: center;
+			justify-content: center;
+			padding: 16px;
+			backdrop-filter: blur(3px);
+		}
+		.modal-overlay.open { display: flex; }
+		.modal-box {
+			background: var(--surface);
+			border-radius: var(--radius-lg);
+			box-shadow: var(--shadow-lg);
+			width: 100%;
+			display: flex;
+			flex-direction: column;
+			max-height: 92vh;
+			overflow: hidden;
+			border: 1px solid var(--line);
+		}
+		.modal-head {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			padding: 18px 20px;
+			border-bottom: 1px solid var(--line);
+			flex-shrink: 0;
+		}
+		.modal-head h2 { margin: 0; font-size: 1.05rem; font-weight: 700; flex: 1; }
+		.modal-close {
+			background: var(--surface2);
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			width: 32px; height: 32px;
+			cursor: pointer;
+			font-size: 1rem;
+			display: grid;
+			place-items: center;
+			color: var(--muted);
+			transition: background var(--transition);
+		}
+		.modal-close:hover { background: var(--line); color: var(--ink); }
+		.modal-body { padding: 20px; overflow-y: auto; flex: 1; }
+		.modal-footer {
+			padding: 14px 20px;
+			border-top: 1px solid var(--line);
+			display: flex;
+			gap: 8px;
+			flex-wrap: wrap;
+			flex-shrink: 0;
+		}
+
+		/* ── Detail modal content ───────────────────────────────────────── */
+		.detail-hero {
+			background: linear-gradient(135deg, var(--brand-soft) 0%, var(--surface2) 100%);
+			border-radius: var(--radius);
+			padding: 16px 18px;
+			margin-bottom: 18px;
+			display: flex;
+			align-items: flex-start;
+			gap: 14px;
+		}
+		.detail-emoji { font-size: 2.4rem; line-height: 1; }
+		.detail-hero-text h3 { margin: 0 0 4px; font-size: 1.22rem; font-weight: 800; }
+		.detail-hero-text p { margin: 0; color: var(--muted); font-size: .88rem; }
+		.detail-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 12px;
+		}
+		.detail-field {
+			background: var(--surface2);
+			border: 1px solid var(--line);
+			border-radius: var(--radius-sm);
+			padding: 11px 13px;
+		}
+		.detail-field dt {
+			font-size: .73rem;
+			text-transform: uppercase;
+			letter-spacing: .05em;
+			color: var(--muted);
+			font-weight: 700;
+			margin-bottom: 4px;
+		}
+		.detail-field dd {
+			margin: 0;
+			font-size: .9rem;
+			color: var(--ink);
+			word-break: break-word;
+		}
+		.detail-field-full { grid-column: 1 / -1; }
+		.detail-links { display: flex; flex-wrap: wrap; gap: 6px; }
+
+		/* ── Map modal ──────────────────────────────────────────────────── */
+		#mapModal .modal-box { max-width: 900px; }
+		#mapModal iframe {
+			border: 0;
+			border-radius: var(--radius-sm);
+			width: 100%;
+			height: 480px;
+		}
+
+		/* ── Hints ──────────────────────────────────────────────────────── */
+		.hint {
+			font-size: .8rem;
+			color: var(--muted);
+			padding: 0 16px 16px;
+			line-height: 1.45;
+		}
+		.empty-state {
+			text-align: center;
+			padding: 48px 24px;
+			color: var(--muted);
+			font-size: .93rem;
+		}
+
+		/* ── Responsive ─────────────────────────────────────────────────── */
+		@media (max-width: 1060px) {
+			.layout { grid-template-columns: 1fr; }
+			.kpis { grid-template-columns: repeat(3, 1fr); }
+		}
+		@media (max-width: 600px) {
+			.kpis { grid-template-columns: repeat(2, 1fr); }
+			.detail-grid { grid-template-columns: 1fr; }
+		}
+	</style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="header">
+	<div class="header-inner">
+		<div class="header-logo">🌿</div>
+		<div class="header-title">
+			<h1>Prospection — Festivals Alternatifs &amp; Conscients (Europe)</h1>
+			<p>Suivi des contacts, statuts et relances · Mise à jour 5×/an</p>
+		</div>
+		<div class="header-actions">
+			<span id="nextUpdateBadge" class="badge-next">Prochaine MAJ : …</span>
+			<button id="darkToggle" class="btn-icon" type="button">🌙 Mode sombre</button>
+		</div>
+	</div>
+</header>
+
+<!-- ═══════════ WRAP ═══════════ -->
+<div class="wrap">
+
+	<!-- KPIs -->
+	<div class="kpis">
+		<div class="kpi">
+			<div class="kpi-label">Total</div>
+			<div class="kpi-value" id="kTotal">0</div>
+		</div>
+		<div class="kpi">
+			<div class="kpi-label">À contacter</div>
+			<div class="kpi-value" id="kToContact">0</div>
+		</div>
+		<div class="kpi">
+			<div class="kpi-label">En discussion</div>
+			<div class="kpi-value" id="kDiscuss">0</div>
+		</div>
+		<div class="kpi">
+			<div class="kpi-label">Relance</div>
+			<div class="kpi-value" id="kFollow">0</div>
+		</div>
+		<div class="kpi kpi-urgent">
+			<div class="kpi-label">🚨 Urgents +30j</div>
+			<div class="kpi-value" id="kUrgent">0</div>
+		</div>
+	</div>
+
+	<div class="layout">
+
+		<!-- ═════ SIDEBAR ═════ -->
+		<aside>
+			<div class="card">
+				<div class="sidebar-head">✏️ Ajouter / Modifier un festival</div>
+				<div class="sidebar-body">
+					<div class="field">
+						<label for="f-country">Pays *</label>
+						<input id="f-country" placeholder="Ex : France" />
+					</div>
+					<div class="field">
+						<label for="f-name">Festival *</label>
+						<input id="f-name" placeholder="Ex : We Love Green" />
+					</div>
+					<div class="field">
+						<label for="f-dates">Dates de l'édition</label>
+						<input id="f-dates" placeholder="Ex : 6–8 juin 2026" />
+					</div>
+					<div class="field">
+						<label for="f-city">Ville / Région</label>
+						<input id="f-city" placeholder="Ex : Paris" />
+					</div>
+					<div class="field">
+						<label for="f-contact">Contact (email ou URL) *</label>
+						<input id="f-contact" placeholder="Ex : contact@festival.org" />
+					</div>
+					<div class="field">
+						<label for="f-person">Responsable programmation</label>
+						<input id="f-person" placeholder="Ex : Marie Dupont" />
+					</div>
+					<div class="field-row">
+						<div class="field">
+							<label for="f-status">Statut</label>
+							<select id="f-status">
+								<option>A contacter</option>
+								<option>Contacte</option>
+								<option>Relance</option>
+								<option>En discussion</option>
+								<option>Refus</option>
+							</select>
+						</div>
+						<div class="field">
+							<label for="f-budget">Budget estimé</label>
+							<select id="f-budget">
+								<option>Inconnu</option>
+								<option>Bas</option>
+								<option>Moyen</option>
+								<option>Eleve</option>
+							</select>
+						</div>
+					</div>
+					<div class="field">
+						<label for="f-last">Dernier contact</label>
+						<input id="f-last" type="date" />
+					</div>
+					<div class="field">
+						<label for="f-website">Site officiel</label>
+						<input id="f-website" type="url" placeholder="https://festival.org" />
+					</div>
+					<div class="field">
+						<label for="f-attendees">Participants estimés</label>
+						<input id="f-attendees" placeholder="Ex : ~5 000" />
+					</div>
+					<div class="field-row">
+						<div class="field">
+							<label for="f-instagram">Instagram</label>
+							<input id="f-instagram" type="url" placeholder="https://instagram.com/…" />
+						</div>
+						<div class="field">
+							<label for="f-facebook">Facebook</label>
+							<input id="f-facebook" type="url" placeholder="https://facebook.com/…" />
+						</div>
+					</div>
+					<div class="field">
+						<label for="f-category">Catégorie / Type</label>
+						<input id="f-category" placeholder="Ex : Éco, Bien-être, Arts" />
+					</div>
+					<div class="field">
+						<label for="f-notes">Notes</label>
+						<textarea id="f-notes" placeholder="Infos utiles, disponibilité, angle d'approche…"></textarea>
+					</div>
+				</div>
+				<div class="form-actions">
+					<button id="saveBtn" class="btn btn-primary" type="button">💾 Enregistrer</button>
+					<button id="resetBtn" class="btn btn-ghost" type="button">+ Nouveau</button>
+				</div>
+				<p class="hint">Données stockées localement (localStorage). Pas de serveur.</p>
+			</div>
+		</aside>
+
+		<!-- ═════ MAIN ═════ -->
+		<main>
+			<div class="card card-body">
+
+				<!-- Toolbar -->
+				<div class="toolbar">
+					<input id="searchInput" placeholder="🔍  Rechercher : festival, pays, contact, catégorie…" />
+					<select id="statusFilter">
+						<option value="">Tous les statuts</option>
+						<option>A contacter</option>
+						<option>Contacte</option>
+						<option>Relance</option>
+						<option>En discussion</option>
+						<option>Refus</option>
+					</select>
+					<div class="toolbar-sep"></div>
+					<button id="exportBtn" class="btn btn-ghost" type="button">⬇️ Export CSV</button>
+					<button id="importBtn" class="btn btn-ghost" type="button">⬆️ Import CSV</button>
+					<input id="importFile" type="file" accept=".csv" style="display:none" />
+					<button id="mapBtn" class="btn btn-ghost" type="button">🗺️ Carte</button>
+				</div>
+
+				<!-- Update dates -->
+				<div class="update-bar">
+					<strong>MAJ prévues</strong>
+					<div id="updateDates"></div>
+				</div>
+
+				<!-- Table -->
+				<div class="table-wrap">
+					<table>
+						<thead>
+							<tr>
+								<th class="sortable" data-col="country">Pays<i class="sort-icon"></i></th>
+								<th class="sortable" data-col="name">Festival<i class="sort-icon"></i></th>
+								<th class="sortable" data-col="dates">Dates<i class="sort-icon"></i></th>
+								<th>Ville</th>
+								<th>Site &amp; Carte</th>
+								<th class="sortable" data-col="attendees">Participants<i class="sort-icon"></i></th>
+								<th>Catégorie</th>
+								<th>Contact</th>
+								<th>Prog.</th>
+								<th>Réseaux</th>
+								<th class="sortable" data-col="status">Statut<i class="sort-icon"></i></th>
+								<th class="sortable" data-col="budget">Budget<i class="sort-icon"></i></th>
+								<th class="sortable" data-col="last">Dernier contact<i class="sort-icon"></i></th>
+								<th class="sortable" data-col="_score">Score<i class="sort-icon"></i></th>
+								<th>Notes</th>
+								<th>Actions</th>
+							</tr>
+						</thead>
+						<tbody id="tableBody"></tbody>
+					</table>
+				</div>
+			</div>
+		</main>
+	</div>
+</div>
+
+<!-- ═════ MODAL CARTE ═════ -->
+<div id="mapModal" class="modal-overlay">
+	<div class="modal-box" style="max-width:900px;">
+		<div class="modal-head">
+			<h2>🗺️ Vue carte — Festivals</h2>
+			<button id="mapClose" class="modal-close" type="button">✕</button>
+		</div>
+		<div class="modal-body" style="padding:16px;">
+			<iframe id="mapFrame" src="" title="Carte festivals" style="border:0;border-radius:10px;width:100%;height:480px;"></iframe>
+		</div>
+	</div>
+</div>
+
+<!-- ═════ MODAL DÉTAIL ═════ -->
+<div id="detailModal" class="modal-overlay">
+	<div class="modal-box" style="max-width:700px;">
+		<div class="modal-head">
+			<h2 id="detailTitle">Fiche festival</h2>
+			<button id="detailClose" class="modal-close" type="button">✕</button>
+		</div>
+		<div class="modal-body" id="detailBody"></div>
+		<div class="modal-footer" id="detailActions"></div>
+	</div>
+</div>
+
+<script>
+	/* ── Storage & State ─────────────────────────────────────────── */
+	const STORAGE_KEY = "festival_prospection_v1";
+	const DATES = [
+		{ month: 1, day: 10 }, { month: 3, day: 10 }, { month: 5, day: 10 },
+		{ month: 7, day: 10 }, { month: 10, day: 10 }
+	];
+
+	const state = {
+		editId: null,
+		rows: loadRows(),
+		search: "",
+		statusFilter: "",
+		sortCol: null,
+		sortAsc: true
+	};
+
+	/* ── Elements ────────────────────────────────────────────────── */
+	const els = {
+		fCountry:     document.getElementById("f-country"),
+		fName:        document.getElementById("f-name"),
+		fDates:       document.getElementById("f-dates"),
+		fCity:        document.getElementById("f-city"),
+		fWebsite:     document.getElementById("f-website"),
+		fAttendees:   document.getElementById("f-attendees"),
+		fInstagram:   document.getElementById("f-instagram"),
+		fFacebook:    document.getElementById("f-facebook"),
+		fCategory:    document.getElementById("f-category"),
+		fContact:     document.getElementById("f-contact"),
+		fPerson:      document.getElementById("f-person"),
+		fStatus:      document.getElementById("f-status"),
+		fBudget:      document.getElementById("f-budget"),
+		fLast:        document.getElementById("f-last"),
+		fNotes:       document.getElementById("f-notes"),
+		saveBtn:      document.getElementById("saveBtn"),
+		resetBtn:     document.getElementById("resetBtn"),
+		searchInput:  document.getElementById("searchInput"),
+		statusFilter: document.getElementById("statusFilter"),
+		exportBtn:    document.getElementById("exportBtn"),
+		importBtn:    document.getElementById("importBtn"),
+		importFile:   document.getElementById("importFile"),
+		mapBtn:       document.getElementById("mapBtn"),
+		mapModal:     document.getElementById("mapModal"),
+		mapClose:     document.getElementById("mapClose"),
+		mapFrame:     document.getElementById("mapFrame"),
+		tableBody:    document.getElementById("tableBody"),
+		kTotal:       document.getElementById("kTotal"),
+		kToContact:   document.getElementById("kToContact"),
+		kDiscuss:     document.getElementById("kDiscuss"),
+		kFollow:      document.getElementById("kFollow"),
+		kUrgent:      document.getElementById("kUrgent"),
+		updateDates:  document.getElementById("updateDates"),
+		nextUpdateBadge: document.getElementById("nextUpdateBadge"),
+		darkToggle:   document.getElementById("darkToggle"),
+		detailModal:  document.getElementById("detailModal"),
+		detailClose:  document.getElementById("detailClose"),
+		detailTitle:  document.getElementById("detailTitle"),
+		detailBody:   document.getElementById("detailBody"),
+		detailActions: document.getElementById("detailActions")
+	};
+
+	/* ── Init ────────────────────────────────────────────────────── */
+	init();
+
+	function init() {
+		seedIfEmpty();
+		loadDarkPref();
+		bindEvents();
+		renderUpdateDates();
+		render();
+	}
+
+	/* ── Dark mode ───────────────────────────────────────────────── */
+	function loadDarkPref() {
+		if (localStorage.getItem("dark_mode") === "1") {
+			document.documentElement.setAttribute("data-theme", "dark");
+			els.darkToggle.textContent = "☀️ Mode clair";
+		}
+	}
+
+	/* ── Events ──────────────────────────────────────────────────── */
+	function bindEvents() {
+		els.saveBtn.addEventListener("click", saveCurrent);
+		els.resetBtn.addEventListener("click", resetForm);
+		els.searchInput.addEventListener("input", e => {
+			state.search = e.target.value.trim().toLowerCase();
+			render();
+		});
+		els.statusFilter.addEventListener("change", e => {
+			state.statusFilter = e.target.value;
+			render();
+		});
+		els.exportBtn.addEventListener("click", exportCsv);
+		els.importBtn.addEventListener("click", () => els.importFile.click());
+		els.importFile.addEventListener("change", importCsv);
+		els.mapBtn.addEventListener("click", openMap);
+		els.mapClose.addEventListener("click", closeMap);
+		els.mapModal.addEventListener("click", e => { if (e.target === els.mapModal) closeMap(); });
+		els.detailClose.addEventListener("click", closeDetail);
+		els.detailModal.addEventListener("click", e => { if (e.target === els.detailModal) closeDetail(); });
+
+		// Sort
+		document.querySelectorAll("th.sortable").forEach(th => {
+			th.addEventListener("click", () => {
+				const col = th.dataset.col;
+				if (state.sortCol === col) state.sortAsc = !state.sortAsc;
+				else { state.sortCol = col; state.sortAsc = true; }
+				render();
+			});
+		});
+
+		// Dark toggle
+		els.darkToggle.addEventListener("click", () => {
+			const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+			document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+			els.darkToggle.textContent = isDark ? "🌙 Mode sombre" : "☀️ Mode clair";
+			localStorage.setItem("dark_mode", isDark ? "0" : "1");
+		});
+
+		// Close modals on Escape
+		document.addEventListener("keydown", e => {
+			if (e.key === "Escape") { closeMap(); closeDetail(); }
+		});
+	}
+
+	/* ── Data ────────────────────────────────────────────────────── */
+	function loadRows() {
+		try {
+			const raw = localStorage.getItem(STORAGE_KEY);
+			if (!raw) return [];
+			const parsed = JSON.parse(raw);
+			return Array.isArray(parsed) ? parsed : [];
+		} catch { return []; }
+	}
+
+	function saveRows() {
+		localStorage.setItem(STORAGE_KEY, JSON.stringify(state.rows));
+	}
+
+	function seedIfEmpty() {
+		if (state.rows.length) return;
+		state.rows = [
+			row("Portugal","Boom Festival","À vérifier","Idanha-a-Nova","https://boomfestival.org/boom2025/contacts/","","A contacter","Moyen","","Public international","https://boomfestival.org","~40 000","https://instagram.com/boomfestival","","Psychédélique, Éco"),
+			row("France","We Love Green","À vérifier","Paris","https://www.welovegreen.fr/contact/","","A contacter","Eleve","","Éco-responsable","https://welovegreen.fr","~60 000","https://instagram.com/welovegreen","https://facebook.com/welovegreen","Éco, Musique"),
+			row("Belgique","Paradise City","À vérifier","Steenokkerzeel","https://paradisecity.be/contact","","A contacter","Moyen","","ADN durable","https://paradisecity.be","~15 000","","","Durable, Arts"),
+			row("Allemagne","Fusion Festival","À vérifier","Larz","https://www.fusion-festival.de/de/kontakt","","A contacter","Inconnu","","Festival alternatif majeur","https://fusion-festival.de","~70 000","","","Alternatif, Électronique")
+		];
+		saveRows();
+	}
+
+	function row(country, name, dates, city, contact, person, status, budget, last, notes, website, attendees, instagram, facebook, category) {
+		return {
+			id: crypto.randomUUID(),
+			country, name, dates, city, contact, person, status, budget, last, notes,
+			website: website || "", attendees: attendees || "",
+			instagram: instagram || "", facebook: facebook || "",
+			category: category || "", createdAt: new Date().toISOString()
+		};
+	}
+
+	/* ── Form ────────────────────────────────────────────────────── */
+	function saveCurrent() {
+		const payload = {
+			country:   els.fCountry.value.trim(),
+			name:      els.fName.value.trim(),
+			dates:     els.fDates.value.trim(),
+			city:      els.fCity.value.trim(),
+			website:   els.fWebsite.value.trim(),
+			attendees: els.fAttendees.value.trim(),
+			instagram: els.fInstagram.value.trim(),
+			facebook:  els.fFacebook.value.trim(),
+			category:  els.fCategory.value.trim(),
+			contact:   els.fContact.value.trim(),
+			person:    els.fPerson.value.trim(),
+			status:    els.fStatus.value,
+			budget:    els.fBudget.value,
+			last:      els.fLast.value,
+			notes:     els.fNotes.value.trim()
+		};
+		if (!payload.name || !payload.country || !payload.contact) {
+			alert("Champs requis : Pays, Festival, Contact.");
+			return;
+		}
+		if (state.editId) {
+			const idx = state.rows.findIndex(r => r.id === state.editId);
+			if (idx !== -1) state.rows[idx] = { ...state.rows[idx], ...payload };
+		} else {
+			state.rows.unshift({ id: crypto.randomUUID(), ...payload, createdAt: new Date().toISOString() });
+		}
+		saveRows();
+		resetForm();
+		render();
+	}
+
+	function resetForm() {
+		state.editId = null;
+		["fCountry","fName","fDates","fCity","fWebsite","fAttendees","fInstagram","fFacebook","fCategory","fContact","fPerson","fNotes"]
+			.forEach(k => els[k].value = "");
+		els.fStatus.value = "A contacter";
+		els.fBudget.value = "Inconnu";
+		els.fLast.value = "";
+		els.saveBtn.innerHTML = "💾 Enregistrer";
+		document.querySelectorAll("tbody tr.editing-row").forEach(tr => tr.classList.remove("editing-row"));
+	}
+
+	function editRow(id) {
+		const r = state.rows.find(x => x.id === id);
+		if (!r) return;
+		state.editId = id;
+		els.fCountry.value   = r.country   || "";
+		els.fName.value      = r.name      || "";
+		els.fDates.value     = r.dates     || "";
+		els.fCity.value      = r.city      || "";
+		els.fWebsite.value   = r.website   || "";
+		els.fAttendees.value = r.attendees || "";
+		els.fInstagram.value = r.instagram || "";
+		els.fFacebook.value  = r.facebook  || "";
+		els.fCategory.value  = r.category  || "";
+		els.fContact.value   = r.contact   || "";
+		els.fPerson.value    = r.person    || "";
+		els.fStatus.value    = r.status    || "A contacter";
+		els.fBudget.value    = r.budget    || "Inconnu";
+		els.fLast.value      = r.last      || "";
+		els.fNotes.value     = r.notes     || "";
+		els.saveBtn.innerHTML = "✅ Mettre à jour";
+		document.querySelectorAll("tbody tr").forEach(tr => {
+			tr.classList.toggle("editing-row", tr.dataset.id === id);
+		});
+		window.scrollTo({ top: 0, behavior: "smooth" });
+	}
+
+	function deleteRow(id) {
+		if (!confirm("Supprimer ce festival ?")) return;
+		state.rows = state.rows.filter(x => x.id !== id);
+		saveRows();
+		if (state.editId === id) resetForm();
+		render();
+	}
+
+	/* ── Render ──────────────────────────────────────────────────── */
+	function render() {
+		let rows = state.rows.filter(matchesFilters);
+
+		// Tri
+		if (state.sortCol) {
+			const col = state.sortCol;
+			rows.sort((a, b) => {
+				const va = col === "_score" ? priorityScore(a) : (a[col] || "");
+				const vb = col === "_score" ? priorityScore(b) : (b[col] || "");
+				const cmp = typeof va === "number"
+					? va - vb
+					: String(va).localeCompare(String(vb), "fr", { numeric: true });
+				return state.sortAsc ? cmp : -cmp;
+			});
+		}
+
+		// Indicateurs de tri sur les th
+		document.querySelectorAll("th.sortable").forEach(th => {
+			th.classList.remove("sort-asc", "sort-desc");
+			if (th.dataset.col === state.sortCol) {
+				th.classList.add(state.sortAsc ? "sort-asc" : "sort-desc");
+			}
+		});
+
+		els.tableBody.innerHTML = rows.length
+			? rows.map(renderRow).join("")
+			: `<tr><td colspan="16"><div class="empty-state">Aucun festival trouvé. Ajustez les filtres ou ajoutez un festival.</div></td></tr>`;
+
+		attachRowEvents();
+		renderKpis();
+	}
+
+	function matchesFilters(r) {
+		const text = [r.country, r.name, r.dates, r.city, r.contact, r.person, r.notes, r.category, r.attendees]
+			.join(" ").toLowerCase();
+		return (!state.search || text.includes(state.search))
+			&& (!state.statusFilter || r.status === state.statusFilter);
+	}
+
+	function renderRow(r) {
+		const sc = statusToClass(r.status);
+		const overdue = isOverdue(r);
+		const score = priorityScore(r);
+		const safe = s => escapeHtml(s || "");
+
+		const contactHtml = r.contact
+			? (r.contact.startsWith("http")
+				? `<a class="ilink" href="${safe(r.contact)}" target="_blank" rel="noreferrer">🔗 Page contact</a>`
+				: `<a class="ilink" href="mailto:${safe(r.contact)}">✉️ ${safe(r.contact)}</a>`)
+			: "—";
+
+		const mapQ = encodeURIComponent((r.name || "") + " " + (r.city || "") + " " + (r.country || ""));
+		const siteHtml = r.website
+			? `<a class="ilink" href="${safe(r.website)}" target="_blank" rel="noreferrer">🌐 Site</a>` : "";
+		const mapHtml = `<a class="ilink" href="https://www.openstreetmap.org/search?query=${mapQ}" target="_blank" rel="noreferrer">📍 Carte</a>`;
+		const igHtml = r.instagram
+			? `<a class="ilink ilink-ig" href="${safe(r.instagram)}" target="_blank" rel="noreferrer">📸 IG</a>` : "";
+		const fbHtml = r.facebook
+			? `<a class="ilink ilink-fb" href="${safe(r.facebook)}" target="_blank" rel="noreferrer">👥 FB</a>` : "";
+
+		const tags = (r.category || "").split(",").map(t => t.trim()).filter(Boolean)
+			.map(t => `<span class="tag">${safe(t)}</span>`).join("");
+
+		const alertHtml = overdue ? `<span class="alert-dot" title="+30 jours sans contact"></span>` : "";
+		const scoreDots = Array.from({length:5}, (_, i) =>
+			`<div class="score-dot ${i < score ? "on" : ""}"></div>`).join("");
+
+		return `<tr data-id="${r.id}">
+			<td>${safe(r.country)}</td>
+			<td><strong>${safe(r.name)}</strong></td>
+			<td style="white-space:nowrap">${safe(r.dates)}</td>
+			<td>${safe(r.city)}</td>
+			<td><div style="display:flex;flex-direction:column;gap:3px">${siteHtml}${mapHtml}</div></td>
+			<td style="white-space:nowrap">${safe(r.attendees)}</td>
+			<td>${tags || "—"}</td>
+			<td>${contactHtml}</td>
+			<td style="font-size:.82rem">${safe(r.person)}</td>
+			<td><div style="display:flex;gap:3px;flex-wrap:wrap">${igHtml}${fbHtml}</div></td>
+			<td><span class="chip ${sc}">${safe(r.status)}</span></td>
+			<td style="white-space:nowrap">${safe(r.budget)}</td>
+			<td style="white-space:nowrap">${alertHtml}${safe(r.last)}</td>
+			<td><div class="score-bar" title="Priorité ${score}/5">${scoreDots}</div></td>
+			<td style="max-width:180px;font-size:.8rem;color:var(--muted)">${safe(r.notes)}</td>
+			<td>
+				<div class="row-actions">
+					<button class="act-btn act-btn-view" data-action="detail" data-id="${r.id}" title="Voir la fiche">👁</button>
+					<button class="act-btn" data-action="edit" data-id="${r.id}" title="Modifier">✏️</button>
+					<button class="act-btn act-btn-del" data-action="delete" data-id="${r.id}" title="Supprimer">🗑</button>
+				</div>
+			</td>
+		</tr>`;
+	}
+
+	function attachRowEvents() {
+		els.tableBody.querySelectorAll("button[data-action]").forEach(btn => {
+			btn.addEventListener("click", () => {
+				const { action, id } = btn.dataset;
+				if (action === "edit")   editRow(id);
+				if (action === "delete") deleteRow(id);
+				if (action === "detail") openDetail(id);
+			});
+		});
+	}
+
+	function renderKpis() {
+		els.kTotal.textContent     = String(state.rows.length);
+		els.kToContact.textContent = String(state.rows.filter(r => r.status === "A contacter").length);
+		els.kDiscuss.textContent   = String(state.rows.filter(r => r.status === "En discussion").length);
+		els.kFollow.textContent    = String(state.rows.filter(r => r.status === "Relance").length);
+		els.kUrgent.textContent    = String(state.rows.filter(r => isOverdue(r)).length);
+	}
+
+	/* ── Detail modal ────────────────────────────────────────────── */
+	function openDetail(id) {
+		const r = state.rows.find(x => x.id === id);
+		if (!r) return;
+
+		const safe = s => escapeHtml(s || "");
+		const score = priorityScore(r);
+		const scoreDots = Array.from({length:5}, (_, i) =>
+			`<div class="score-dot ${i < score ? "on" : ""}"></div>`).join("");
+
+		const field = (label, value, full) =>
+			value ? `<div class="detail-field ${full ? "detail-field-full" : ""}"><dt>${label}</dt><dd>${value}</dd></div>` : "";
+
+		const tagHtml = (r.category || "").split(",").map(t => t.trim()).filter(Boolean)
+			.map(t => `<span class="tag">${safe(t)}</span>`).join(" ");
+
+		const statusHtml = `<span class="chip ${statusToClass(r.status)}">${safe(r.status)}</span>`;
+		const overdueWarn = isOverdue(r)
+			? `<div style="background:#fff0f0;border:1px solid #fda4af;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:.86rem;color:#9f1239">
+				🚨 Aucun contact depuis plus de 30 jours — relance recommandée.
+			   </div>` : "";
+
+		els.detailTitle.textContent = r.name || "Fiche festival";
+
+		els.detailBody.innerHTML = `
+			${overdueWarn}
+			<div class="detail-hero">
+				<div class="detail-emoji">🎪</div>
+				<div class="detail-hero-text">
+					<h3>${safe(r.name)}</h3>
+					<p>${safe(r.city)}${r.country ? " · " + safe(r.country) : ""}</p>
+				</div>
+			</div>
+			<dl class="detail-grid">
+				${field("Dates", safe(r.dates))}
+				${field("Participants", safe(r.attendees))}
+				${field("Statut", statusHtml)}
+				${field("Budget estimé", safe(r.budget))}
+				${field("Dernier contact", safe(r.last))}
+				${field("Responsable prog.", safe(r.person))}
+				${field("Contact", r.contact
+					? (r.contact.startsWith("http")
+						? `<a href="${safe(r.contact)}" target="_blank" rel="noreferrer">${safe(r.contact)}</a>`
+						: `<a href="mailto:${safe(r.contact)}">${safe(r.contact)}</a>`)
+					: "", false)}
+				${field("Score priorité", `<div class="score-bar">${scoreDots}</div> <span style="font-size:.8rem;color:var(--muted);margin-left:6px">${score}/5</span>`)}
+				${tagHtml ? `<div class="detail-field"><dt>Catégories</dt><dd>${tagHtml}</dd></div>` : ""}
+				${field("Notes", safe(r.notes), true)}
+			</dl>
+			${(r.website || r.instagram || r.facebook) ? `
+			<div style="margin-top:16px">
+				<div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;margin-bottom:8px">Liens</div>
+				<div class="detail-links">
+					${r.website ? `<a class="ilink" href="${safe(r.website)}" target="_blank" rel="noreferrer">🌐 Site officiel</a>` : ""}
+					${r.instagram ? `<a class="ilink ilink-ig" href="${safe(r.instagram)}" target="_blank" rel="noreferrer">📸 Instagram</a>` : ""}
+					${r.facebook ? `<a class="ilink ilink-fb" href="${safe(r.facebook)}" target="_blank" rel="noreferrer">👥 Facebook</a>` : ""}
+					<a class="ilink" href="https://www.openstreetmap.org/search?query=${encodeURIComponent((r.name||"")+" "+(r.city||"")+" "+(r.country||""))}" target="_blank" rel="noreferrer">📍 Carte</a>
+				</div>
+			</div>` : ""}
+		`;
+
+		// Footer actions
+		let footerHtml = `<button class="btn btn-ghost" data-action="detail-edit" data-id="${r.id}" type="button">✏️ Modifier</button>`;
+
+		// Mailto pré-rempli si contact est un email
+		if (r.contact && !r.contact.startsWith("http")) {
+			const subject = encodeURIComponent(`Proposition d'animation — ${r.name}`);
+			const body = encodeURIComponent(
+`Bonjour${r.person ? " " + r.person : ""},
+
+Je me permets de vous contacter au sujet du ${r.name}, festival que j'admire pour ses valeurs engagées.
+
+Animateur/trice spécialisé(e) dans les festivals alternatifs et conscients, je serais ravi(e) de vous présenter mes propositions d'ateliers/animations adaptées à votre public et à votre univers.
+
+Seriez-vous disponible pour un échange rapide ?
+
+Cordialement,
+[Votre nom]`);
+			footerHtml += `<a class="btn btn-primary" href="mailto:${escapeHtml(r.contact)}?subject=${subject}&body=${body}">✉️ Envoyer une proposition</a>`;
+		}
+
+		footerHtml += `<button class="btn btn-danger" data-action="detail-delete" data-id="${r.id}" type="button">🗑 Supprimer</button>`;
+		els.detailActions.innerHTML = footerHtml;
+
+		els.detailActions.querySelectorAll("button[data-action]").forEach(btn => {
+			btn.addEventListener("click", () => {
+				if (btn.dataset.action === "detail-edit") { closeDetail(); editRow(btn.dataset.id); }
+				if (btn.dataset.action === "detail-delete") { closeDetail(); deleteRow(btn.dataset.id); }
+			});
+		});
+
+		els.detailModal.classList.add("open");
+	}
+
+	function closeDetail() {
+		els.detailModal.classList.remove("open");
+	}
+
+	/* ── Map modal ───────────────────────────────────────────────── */
+	function openMap() {
+		const cities = [...new Set(state.rows.map(r => r.city).filter(Boolean))];
+		const query = cities[0] || "Europe";
+		els.mapFrame.src = "https://www.openstreetmap.org/search?query=" + encodeURIComponent(query);
+		els.mapModal.classList.add("open");
+	}
+
+	function closeMap() {
+		els.mapModal.classList.remove("open");
+		els.mapFrame.src = "";
+	}
+
+	/* ── CSV ─────────────────────────────────────────────────────── */
+	function exportCsv() {
+		const headers = ["Pays","Festival","Dates","Ville","SiteOfficiel","NbParticipants","Categorie",
+			"Contact","Programmation","Instagram","Facebook","Statut","Budget","DernierContact","Notes"];
+		const lines = state.rows.map(r =>
+			[r.country,r.name,r.dates,r.city,r.website,r.attendees,r.category,
+			 r.contact,r.person,r.instagram,r.facebook,r.status,r.budget,r.last,r.notes]
+			.map(csvCell).join(","));
+		const csv = [headers.join(","), ...lines].join("\n");
+		const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+		const url = URL.createObjectURL(blob);
+		const a = document.createElement("a");
+		a.href = url; a.download = `prospection_festivals_${todayIso()}.csv`;
+		document.body.appendChild(a); a.click(); a.remove();
+		URL.revokeObjectURL(url);
+	}
+
+	function importCsv(e) {
+		const file = e.target.files[0];
+		if (!file) return;
+		const reader = new FileReader();
+		reader.onload = ev => {
+			const lines = ev.target.result.split(/\r?\n/).filter(Boolean);
+			if (lines.length < 2) { alert("Fichier CSV vide ou invalide."); return; }
+			const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase().replace(/[^a-z]/g,""));
+			const idx = name => headers.indexOf(name);
+			let added = 0;
+			for (let i = 1; i < lines.length; i++) {
+				const cols = parseCsvLine(lines[i]);
+				const name = cols[idx("festival")] || cols[0] || "";
+				if (!name) continue;
+				state.rows.push({
+					id: crypto.randomUUID(),
+					country:   cols[idx("pays")] || "",
+					name,
+					dates:     cols[idx("dates")] || "",
+					city:      cols[idx("ville")] || cols[idx("villeregion")] || "",
+					website:   cols[idx("siteofficiel")] || "",
+					attendees: cols[idx("nbparticipants")] || "",
+					category:  cols[idx("categorie")] || "",
+					contact:   cols[idx("contact")] || "",
+					person:    cols[idx("programmation")] || "",
+					instagram: cols[idx("instagram")] || "",
+					facebook:  cols[idx("facebook")] || "",
+					status:    cols[idx("statut")] || "A contacter",
+					budget:    cols[idx("budget")] || "Inconnu",
+					last:      cols[idx("derniercontact")] || "",
+					notes:     cols[idx("notes")] || "",
+					createdAt: new Date().toISOString()
+				});
+				added++;
+			}
+			saveRows();
+			render();
+			alert(`${added} festival(s) importé(s).`);
+		};
+		reader.readAsText(file, "utf-8");
+		e.target.value = "";
+	}
+
+	function parseCsvLine(line) {
+		const result = []; let cur = "", inQ = false;
+		for (let i = 0; i < line.length; i++) {
+			const c = line[i];
+			if (c === '"') {
+				if (inQ && line[i+1] === '"') { cur += '"'; i++; } else inQ = !inQ;
+			} else if (c === ',' && !inQ) { result.push(cur); cur = ""; }
+			else cur += c;
+		}
+		result.push(cur);
+		return result;
+	}
+
+	/* ── Helpers ─────────────────────────────────────────────────── */
+	function isOverdue(r) {
+		if (!r.last) return false;
+		const d = new Date(r.last);
+		if (isNaN(d)) return false;
+		return (Date.now() - d.getTime()) / 86400000 > 30 && r.status !== "Refus";
+	}
+
+	function priorityScore(r) {
+		let s = 0;
+		if (r.budget === "Eleve") s += 3;
+		else if (r.budget === "Moyen") s += 2;
+		else if (r.budget === "Bas") s += 1;
+		if (r.status === "En discussion") s += 3;
+		else if (["Contacte","Relance"].includes(r.status)) s += 2;
+		else if (r.status === "A contacter") s += 1;
+		if (r.website) s += 1;
+		if (r.person) s += 1;
+		return Math.min(s, 5);
+	}
+
+	function statusToClass(s) {
+		return { "A contacter":"s-a", "Contacte":"s-b", "Relance":"s-c", "En discussion":"s-e" }[s] || "s-d";
+	}
+
+	function csvCell(v) { const s = String(v ?? "").replace(/"/g,'""'); return `"${s}"`; }
+	function todayIso() {
+		const d = new Date();
+		return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+	}
+	function escapeHtml(s) {
+		return String(s)
+			.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+			.replaceAll('"',"&quot;").replaceAll("'","&#039;");
+	}
+
+	/* ── Update dates ────────────────────────────────────────────── */
+	function renderUpdateDates() {
+		const year = new Date().getFullYear();
+		const now = new Date();
+		const calendar = buildAnnualDates(year);
+		let next = calendar.find(d => d >= stripTime(now));
+		if (!next) next = buildAnnualDates(year + 1)[0];
+		els.updateDates.innerHTML = calendar.map(d => {
+			const isNext = sameDate(d, next);
+			return `<span class="date-pill ${isNext ? "next" : ""}">${formatDateFr(d)}</span>`;
+		}).join("");
+		els.nextUpdateBadge.textContent = `Prochaine MAJ : ${formatDateFr(next)}`;
+	}
+
+	function buildAnnualDates(year) {
+		return DATES.map(d => new Date(year, d.month - 1, d.day));
+	}
+	function sameDate(a, b) {
+		return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+	}
+	function stripTime(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+	function formatDateFr(d) {
+		return d.toLocaleDateString("fr-FR", { day:"2-digit", month:"short", year:"numeric" });
+	}
+</script>
+</body>
+</html>
