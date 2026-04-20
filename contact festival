@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Prospection Festivals Europe</title>
+	<style>
+		:root {
+			--bg: #f7f8f4;
+			--paper: #ffffff;
+			--ink: #1e2a23;
+			--muted: #627067;
+			--line: #d7ddd7;
+			--ok: #1e8f4a;
+			--warn: #ad7c08;
+			--bad: #b23a48;
+			--brand: #0f6d5b;
+			--brand-soft: #dff2ed;
+			--shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+			--radius: 14px;
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			margin: 0;
+			color: var(--ink);
+			font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+			background:
+				radial-gradient(circle at 0% 0%, #e9f7f1 0%, transparent 40%),
+				radial-gradient(circle at 100% 100%, #f9edd5 0%, transparent 38%),
+				var(--bg);
+		}
+
+		.wrap {
+			max-width: 1200px;
+			margin: 26px auto;
+			padding: 0 16px 20px;
+		}
+
+		.top {
+			display: flex;
+			justify-content: space-between;
+			gap: 12px;
+			align-items: start;
+			margin-bottom: 14px;
+		}
+
+		h1 {
+			margin: 0 0 6px;
+			font-size: clamp(1.3rem, 2.6vw, 2rem);
+			letter-spacing: 0.2px;
+		}
+
+		.sub {
+			margin: 0;
+			color: var(--muted);
+			font-size: 0.96rem;
+		}
+
+		.badge {
+			background: var(--brand-soft);
+			color: #074337;
+			border: 1px solid #b8e0d5;
+			padding: 8px 12px;
+			border-radius: 999px;
+			font-weight: 700;
+			white-space: nowrap;
+		}
+
+		.grid {
+			display: grid;
+			grid-template-columns: 330px 1fr;
+			gap: 14px;
+		}
+
+		.card {
+			background: var(--paper);
+			border: 1px solid var(--line);
+			box-shadow: var(--shadow);
+			border-radius: var(--radius);
+			padding: 14px;
+		}
+
+		.stack { display: grid; gap: 10px; }
+
+		label {
+			font-size: 0.87rem;
+			color: #2c3c34;
+			font-weight: 700;
+			margin-bottom: 4px;
+			display: block;
+		}
+
+		input, select, textarea, button {
+			font: inherit;
+		}
+
+		input, select, textarea {
+			width: 100%;
+			border: 1px solid var(--line);
+			border-radius: 10px;
+			background: #fff;
+			padding: 9px 10px;
+			color: var(--ink);
+		}
+
+		input:focus, select:focus, textarea:focus {
+			border-color: #88bfb2;
+			outline: 2px solid #d5ece6;
+			outline-offset: 1px;
+		}
+
+		textarea { min-height: 84px; resize: vertical; }
+
+		.row {
+			display: flex;
+			gap: 8px;
+			flex-wrap: wrap;
+		}
+
+		.btn {
+			border: 0;
+			border-radius: 10px;
+			cursor: pointer;
+			padding: 9px 12px;
+			font-weight: 700;
+			transition: transform .08s ease;
+		}
+
+		.btn:active { transform: translateY(1px); }
+
+		.btn-primary { background: var(--brand); color: #fff; }
+		.btn-secondary { background: #eef1ee; color: #264035; }
+		.btn-danger { background: #fbe8eb; color: #7d1f2d; }
+
+		.tools {
+			display: grid;
+			grid-template-columns: 1fr 190px 170px;
+			gap: 8px;
+		}
+
+		.kpis {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(100px, 1fr));
+			gap: 8px;
+			margin-bottom: 10px;
+		}
+
+		.kpi {
+			border: 1px solid var(--line);
+			border-radius: 10px;
+			padding: 10px;
+			background: #fafcfb;
+		}
+
+		.kpi b { display: block; font-size: 1.22rem; }
+
+		.table-wrap {
+			overflow: auto;
+			border: 1px solid var(--line);
+			border-radius: 10px;
+		}
+
+		table {
+			width: 100%;
+			min-width: 1440px;
+			border-collapse: collapse;
+			background: #fff;
+		}
+
+		th, td {
+			padding: 9px 8px;
+			border-bottom: 1px solid #e8ece8;
+			text-align: left;
+			vertical-align: top;
+			font-size: 0.92rem;
+		}
+
+		th {
+			position: sticky;
+			top: 0;
+			background: #f2f6f3;
+			z-index: 1;
+			font-size: 0.82rem;
+			text-transform: uppercase;
+			letter-spacing: .04em;
+			color: #3a5248;
+		}
+
+		.chip {
+			display: inline-block;
+			padding: 3px 8px;
+			border-radius: 999px;
+			border: 1px solid transparent;
+			font-size: .77rem;
+			font-weight: 700;
+			white-space: nowrap;
+		}
+
+		.s-a { background: #e8f5ed; color: #1d6b3d; border-color: #bee5cd; }
+		.s-b { background: #fff4dc; color: #8a6304; border-color: #edd7a8; }
+		.s-c { background: #eceff4; color: #3d4e63; border-color: #cfd7e3; }
+		.s-d { background: #feecee; color: #8f2734; border-color: #f2c5cb; }
+		.s-e { background: #efe7fb; color: #5a2f8f; border-color: #d7c1f1; }
+
+		.hint {
+			color: var(--muted);
+			font-size: .86rem;
+			line-height: 1.35;
+		}
+
+		.dates {
+			display: flex;
+			gap: 6px;
+			flex-wrap: wrap;
+		}
+
+		.date-pill {
+			border: 1px solid var(--line);
+			border-radius: 999px;
+			padding: 4px 9px;
+			font-size: .82rem;
+			background: #fafcfb;
+		}
+
+		.date-pill.next {
+			border-color: #95c7ba;
+			background: #e9f5f1;
+			color: #0a5b4a;
+			font-weight: 700;
+		}
+
+		.icon-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 4px;
+			padding: 3px 8px;
+			border-radius: 8px;
+			border: 1px solid var(--line);
+			background: #f5f8f5;
+			color: var(--brand);
+			text-decoration: none;
+			font-size: .8rem;
+			font-weight: 600;
+			white-space: nowrap;
+		}
+		.icon-btn:hover { background: var(--brand-soft); }
+
+		.tag {
+			display: inline-block;
+			background: #f0f0ff;
+			color: #3d3d9a;
+			border: 1px solid #d0d0f0;
+			padding: 2px 7px;
+			border-radius: 999px;
+			font-size: .75rem;
+			font-weight: 600;
+		}
+
+		.cell-links { display: flex; flex-direction: column; gap: 4px; }
+		.cell-social { display: flex; gap: 4px; flex-wrap: wrap; }
+
+		.alert-dot {
+			display: inline-block;
+			width: 9px; height: 9px;
+			background: #e03a3a;
+			border-radius: 50%;
+			margin-right: 5px;
+			vertical-align: middle;
+			animation: pulse 1.4s infinite;
+		}
+		@keyframes pulse {
+			0%,100% { opacity: 1; }
+			50% { opacity: .35; }
+		}
+
+		.score-bar {
+			display: flex;
+			gap: 2px;
+			align-items: center;
+		}
+		.score-dot {
+			width: 8px; height: 8px;
+			border-radius: 50%;
+			background: #d0d7d0;
+		}
+		.score-dot.on { background: var(--brand); }
+
+		#mapModal {
+			display: none;
+			position: fixed;
+			inset: 0;
+			background: rgba(0,0,0,.55);
+			z-index: 999;
+			align-items: center;
+			justify-content: center;
+		}
+		#mapModal.open { display: flex; }
+		#mapModal .modal-box {
+			background: #fff;
+			border-radius: var(--radius);
+			padding: 16px;
+			width: min(96vw, 900px);
+			max-height: 90vh;
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+		}
+		#mapModal .modal-head {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+		#mapModal iframe {
+			border: 0;
+			border-radius: 10px;
+			flex: 1;
+			min-height: 480px;
+		}
+
+		@media (max-width: 980px) {
+			.grid { grid-template-columns: 1fr; }
+			.tools { grid-template-columns: 1fr; }
+			.kpis { grid-template-columns: repeat(2, minmax(100px, 1fr)); }
+		}
+	</style>
+</head>
+<body>
+	<div class="wrap">
+		<div class="top">
+			<div>
+				<h1>Prospection Festivals Alternatifs & Conscients (Europe)</h1>
+				<p class="sub">Application locale pratique pour suivre les festivals, contacts et relances.</p>
+			</div>
+			<div id="nextUpdateBadge" class="badge">Prochaine MAJ: ...</div>
+		</div>
+
+		<div class="grid">
+			<aside class="card stack">
+				<h2 style="margin:0;font-size:1.06rem;">Ajouter ou modifier</h2>
+
+				<div>
+					<label for="f-country">Pays</label>
+					<input id="f-country" placeholder="Ex: France" />
+				</div>
+
+				<div>
+					<label for="f-name">Festival</label>
+					<input id="f-name" placeholder="Ex: We Love Green" />
+				</div>
+
+				<div>
+					<label for="f-dates">Dates edition</label>
+					<input id="f-dates" placeholder="Ex: 2026-06-05 -> 2026-06-07" />
+				</div>
+
+				<div>
+					<label for="f-city">Ville / region</label>
+					<input id="f-city" placeholder="Ex: Paris" />
+				</div>
+
+				<div>
+					<label for="f-contact">Contact (email ou URL)</label>
+					<input id="f-contact" placeholder="Ex: contact@festival.org" />
+				</div>
+
+				<div>
+					<label for="f-person">Responsable programmation</label>
+					<input id="f-person" placeholder="Ex: Marie Dupont" />
+				</div>
+
+				<div class="row">
+					<div style="flex:1;min-width:120px;">
+						<label for="f-status">Statut</label>
+						<select id="f-status">
+							<option>A contacter</option>
+							<option>Contacte</option>
+							<option>Relance</option>
+							<option>En discussion</option>
+							<option>Refus</option>
+						</select>
+					</div>
+					<div style="flex:1;min-width:120px;">
+						<label for="f-budget">Budget estime</label>
+						<select id="f-budget">
+							<option>Inconnu</option>
+							<option>Bas</option>
+							<option>Moyen</option>
+							<option>Eleve</option>
+						</select>
+					</div>
+				</div>
+
+				<div>
+					<label for="f-last">Dernier contact</label>
+					<input id="f-last" type="date" />
+				</div>
+
+				<div>
+					<label for="f-website">Site officiel</label>
+					<input id="f-website" type="url" placeholder="https://festival.org" />
+				</div>
+
+				<div>
+					<label for="f-attendees">Nb participants estimé</label>
+					<input id="f-attendees" placeholder="Ex: ~5 000" />
+				</div>
+
+				<div class="row">
+					<div style="flex:1;">
+						<label for="f-instagram">Instagram</label>
+						<input id="f-instagram" type="url" placeholder="https://instagram.com/..." />
+					</div>
+					<div style="flex:1;">
+						<label for="f-facebook">Facebook</label>
+						<input id="f-facebook" type="url" placeholder="https://facebook.com/..." />
+					</div>
+				</div>
+
+				<div>
+					<label for="f-category">Type / Catégorie</label>
+					<input id="f-category" placeholder="Ex: Éco, Bien-être, Arts..." />
+				</div>
+
+				<div>
+					<label for="f-notes">Notes</label>
+					<textarea id="f-notes" placeholder="Infos utiles, disponibilite, angle d'approche..."></textarea>
+				</div>
+
+				<div class="row">
+					<button id="saveBtn" class="btn btn-primary" type="button">Enregistrer</button>
+					<button id="resetBtn" class="btn btn-secondary" type="button">Nouveau</button>
+				</div>
+
+				<div class="hint">
+					Donnees enregistrees sur cet appareil (localStorage). Export CSV disponible.
+				</div>
+			</aside>
+
+			<main class="card">
+				<div class="stack" style="margin-bottom:10px;">
+					<div class="tools">
+						<input id="searchInput" placeholder="Rechercher: festival, pays, contact..." />
+						<select id="statusFilter">
+							<option value="">Tous les statuts</option>
+							<option>A contacter</option>
+							<option>Contacte</option>
+							<option>Relance</option>
+							<option>En discussion</option>
+							<option>Refus</option>
+						</select>
+						<button id="exportBtn" class="btn btn-secondary" type="button">Exporter CSV</button>
+						<button id="importBtn" class="btn btn-secondary" type="button">Importer CSV</button>
+						<input id="importFile" type="file" accept=".csv" style="display:none" />
+						<button id="mapBtn" class="btn btn-secondary" type="button">&#128205; Vue carte</button>
+					</div>
+
+					<div class="kpis">
+						<div class="kpi"><small>Total</small><b id="kTotal">0</b></div>
+						<div class="kpi"><small>A contacter</small><b id="kToContact">0</b></div>
+						<div class="kpi"><small>En discussion</small><b id="kDiscuss">0</b></div>
+						<div class="kpi"><small>Relance requise</small><b id="kFollow">0</b></div>
+						<div class="kpi" style="border-color:#f2c5cb;background:#fff5f6;"><small>&#128680; Urgents (+30j)</small><b id="kUrgent" style="color:#b23a48;">0</b></div>
+					</div>
+
+					<div>
+						<strong>Rythme de MAJ (5/an)</strong>
+						<div id="updateDates" class="dates" style="margin-top:7px;"></div>
+					</div>
+				</div>
+
+				<div class="table-wrap">
+					<table>
+						<thead>
+							<tr>
+								<th>Pays</th>
+								<th>Festival</th>
+								<th>Dates</th>
+								<th>Ville</th>
+								<th>Site &amp; Carte</th>
+								<th>Participants</th>
+								<th>Catégorie</th>
+								<th>Contact</th>
+								<th>Prog</th>
+								<th>Réseaux</th>
+								<th>Statut</th>
+								<th>Budget</th>
+								<th>Dernier contact</th>							<th>Score</th>								<th>Notes</th>
+								<th>Actions</th>
+							</tr>
+						</thead>
+						<tbody id="tableBody"></tbody>
+					</table>
+				</div>
+			</main>
+		</div>
+	</div>
+
+	<!-- Modal carte -->
+	<div id="mapModal">
+		<div class="modal-box">
+			<div class="modal-head">
+				<strong>Vue carte — Festivals</strong>
+				<button id="mapClose" class="btn btn-secondary" type="button">Fermer</button>
+			</div>
+			<iframe id="mapFrame" src="" title="Carte festivals"></iframe>
+		</div>
+	</div>
+
+	<script>
+		const STORAGE_KEY = "festival_prospection_v1";
+		const DATES = [
+			{ month: 1, day: 10 },
+			{ month: 3, day: 10 },
+			{ month: 5, day: 10 },
+			{ month: 7, day: 10 },
+			{ month: 10, day: 10 }
+		];
+
+		const state = {
+			editId: null,
+			rows: loadRows(),
+			search: "",
+			statusFilter: ""
+		};
+
+		const els = {
+			fCountry: document.getElementById("f-country"),
+			fName: document.getElementById("f-name"),
+			fDates: document.getElementById("f-dates"),
+			fCity: document.getElementById("f-city"),
+			fWebsite: document.getElementById("f-website"),
+			fAttendees: document.getElementById("f-attendees"),
+			fInstagram: document.getElementById("f-instagram"),
+			fFacebook: document.getElementById("f-facebook"),
+			fCategory: document.getElementById("f-category"),
+			fContact: document.getElementById("f-contact"),
+			fPerson: document.getElementById("f-person"),
+			fStatus: document.getElementById("f-status"),
+			fBudget: document.getElementById("f-budget"),
+			fLast: document.getElementById("f-last"),
+			fNotes: document.getElementById("f-notes"),
+			saveBtn: document.getElementById("saveBtn"),
+			resetBtn: document.getElementById("resetBtn"),
+			searchInput: document.getElementById("searchInput"),
+			statusFilter: document.getElementById("statusFilter"),
+			exportBtn: document.getElementById("exportBtn"),
+			importBtn: document.getElementById("importBtn"),
+			importFile: document.getElementById("importFile"),
+			mapBtn: document.getElementById("mapBtn"),
+			mapModal: document.getElementById("mapModal"),
+			mapClose: document.getElementById("mapClose"),
+			mapFrame: document.getElementById("mapFrame"),
+			tableBody: document.getElementById("tableBody"),
+			kTotal: document.getElementById("kTotal"),
+			kToContact: document.getElementById("kToContact"),
+			kDiscuss: document.getElementById("kDiscuss"),
+			kFollow: document.getElementById("kFollow"),
+			kUrgent: document.getElementById("kUrgent"),
+			updateDates: document.getElementById("updateDates"),
+			nextUpdateBadge: document.getElementById("nextUpdateBadge")
+		};
+
+		init();
+
+		function init() {
+			seedIfEmpty();
+			bindEvents();
+			renderUpdateDates();
+			render();
+		}
+
+		function bindEvents() {
+			els.saveBtn.addEventListener("click", saveCurrent);
+			els.resetBtn.addEventListener("click", resetForm);
+			els.searchInput.addEventListener("input", (e) => {
+				state.search = e.target.value.trim().toLowerCase();
+				render();
+			});
+			els.statusFilter.addEventListener("change", (e) => {
+				state.statusFilter = e.target.value;
+				render();
+			});
+			els.exportBtn.addEventListener("click", exportCsv);
+			els.importBtn.addEventListener("click", () => els.importFile.click());
+			els.importFile.addEventListener("change", importCsv);
+			els.mapBtn.addEventListener("click", openMap);
+			els.mapClose.addEventListener("click", () => {
+				els.mapModal.classList.remove("open");
+				els.mapFrame.src = "";
+			});
+		}
+
+		function loadRows() {
+			try {
+				const raw = localStorage.getItem(STORAGE_KEY);
+				if (!raw) return [];
+				const parsed = JSON.parse(raw);
+				return Array.isArray(parsed) ? parsed : [];
+			} catch {
+				return [];
+			}
+		}
+
+		function saveRows() {
+			localStorage.setItem(STORAGE_KEY, JSON.stringify(state.rows));
+		}
+
+		function seedIfEmpty() {
+			if (state.rows.length) return;
+			state.rows = [
+				row("Portugal","Boom Festival","A verifier","Idanha-a-Nova","https://boomfestival.org/boom2025/contacts/","","A contacter","Moyen","","Public international","https://boomfestival.org","~40 000","https://instagram.com/boomfestival","","Psychedelique, Eco"),
+				row("France","We Love Green","A verifier","Paris","https://www.welovegreen.fr/contact/","","A contacter","Eleve","","Eco-responsable","https://welovegreen.fr","~60 000","https://instagram.com/welovegreen","https://facebook.com/welovegreen","Eco, Musique"),
+				row("Belgique","Paradise City","A verifier","Steenokkerzeel","https://paradisecity.be/contact","","A contacter","Moyen","","ADN durable","https://paradisecity.be","~15 000","","","Durable, Arts"),
+				row("Allemagne","Fusion Festival","A verifier","Larz","https://www.fusion-festival.de/de/kontakt","","A contacter","Inconnu","","Festival alternatif majeur","https://fusion-festival.de","~70 000","","","Alternatif, Electronique")
+			];
+			saveRows();
+		}
+
+		function row(country, name, dates, city, contact, person, status, budget, last, notes, website, attendees, instagram, facebook, category) {
+			return {
+				id: crypto.randomUUID(),
+				country, name, dates, city, contact, person, status, budget, last, notes,
+				website: website || "",
+				attendees: attendees || "",
+				instagram: instagram || "",
+				facebook: facebook || "",
+				category: category || "",
+				createdAt: new Date().toISOString()
+			};
+		}
+
+		function saveCurrent() {
+			const payload = {
+				country: els.fCountry.value.trim(),
+				name: els.fName.value.trim(),
+				dates: els.fDates.value.trim(),
+				city: els.fCity.value.trim(),
+				website: els.fWebsite.value.trim(),
+				attendees: els.fAttendees.value.trim(),
+				instagram: els.fInstagram.value.trim(),
+				facebook: els.fFacebook.value.trim(),
+				category: els.fCategory.value.trim(),
+				contact: els.fContact.value.trim(),
+				person: els.fPerson.value.trim(),
+				status: els.fStatus.value,
+				budget: els.fBudget.value,
+				last: els.fLast.value,
+				notes: els.fNotes.value.trim()
+			};
+
+			if (!payload.name || !payload.country || !payload.contact) {
+				alert("Champs requis: Pays, Festival, Contact.");
+				return;
+			}
+
+			if (state.editId) {
+				const idx = state.rows.findIndex(r => r.id === state.editId);
+				if (idx !== -1) {
+					state.rows[idx] = { ...state.rows[idx], ...payload };
+				}
+			} else {
+				state.rows.unshift({
+					id: crypto.randomUUID(),
+					...payload,
+					createdAt: new Date().toISOString()
+				});
+			}
+
+			saveRows();
+			resetForm();
+			render();
+		}
+
+		function resetForm() {
+			state.editId = null;
+			els.fCountry.value = "";
+			els.fName.value = "";
+			els.fDates.value = "";
+			els.fCity.value = "";
+			els.fWebsite.value = "";
+			els.fAttendees.value = "";
+			els.fInstagram.value = "";
+			els.fFacebook.value = "";
+			els.fCategory.value = "";
+			els.fContact.value = "";
+			els.fPerson.value = "";
+			els.fStatus.value = "A contacter";
+			els.fBudget.value = "Inconnu";
+			els.fLast.value = "";
+			els.fNotes.value = "";
+			els.saveBtn.textContent = "Enregistrer";
+		}
+
+		function editRow(id) {
+			const r = state.rows.find(x => x.id === id);
+			if (!r) return;
+			state.editId = id;
+			els.fCountry.value = r.country || "";
+			els.fName.value = r.name || "";
+			els.fDates.value = r.dates || "";
+			els.fCity.value = r.city || "";
+			els.fWebsite.value = r.website || "";
+			els.fAttendees.value = r.attendees || "";
+			els.fInstagram.value = r.instagram || "";
+			els.fFacebook.value = r.facebook || "";
+			els.fCategory.value = r.category || "";
+			els.fContact.value = r.contact || "";
+			els.fPerson.value = r.person || "";
+			els.fStatus.value = r.status || "A contacter";
+			els.fBudget.value = r.budget || "Inconnu";
+			els.fLast.value = r.last || "";
+			els.fNotes.value = r.notes || "";
+			els.saveBtn.textContent = "Mettre a jour";
+			window.scrollTo({ top: 0, behavior: "smooth" });
+		}
+
+		function deleteRow(id) {
+			if (!confirm("Supprimer cette ligne ?")) return;
+			state.rows = state.rows.filter(x => x.id !== id);
+			saveRows();
+			if (state.editId === id) resetForm();
+			render();
+		}
+
+		function render() {
+			const rows = state.rows.filter(matchesFilters);
+			els.tableBody.innerHTML = rows.map(renderRow).join("");
+			attachRowEvents();
+			renderKpis();
+		}
+
+		function matchesFilters(r) {
+			const text = [r.country, r.name, r.dates, r.city, r.contact, r.person, r.notes, r.category, r.attendees]
+				.join(" ")
+				.toLowerCase();
+			const okSearch = !state.search || text.includes(state.search);
+			const okStatus = !state.statusFilter || r.status === state.statusFilter;
+			return okSearch && okStatus;
+		}
+
+		function renderRow(r) {
+			const statusClass = statusToClass(r.status);
+
+			const safeContact = escapeHtml(r.contact || "");
+			const contactHtml = r.contact
+				? (r.contact.startsWith("http")
+					? `<a class="icon-btn" href="${safeContact}" target="_blank" rel="noreferrer">&#128279; Page contact</a>`
+					: `<a class="icon-btn" href="mailto:${safeContact}">&#9993; ${safeContact}</a>`)
+				: "";
+
+			const mapQuery = encodeURIComponent((r.name || "") + " " + (r.city || "") + " " + (r.country || ""));
+			const mapHtml = `<a class="icon-btn" href="https://www.openstreetmap.org/search?query=${mapQuery}" target="_blank" rel="noreferrer">&#128205; Carte</a>`;
+			const siteHtml = r.website
+				? `<a class="icon-btn" href="${escapeHtml(r.website)}" target="_blank" rel="noreferrer">&#127760; Site</a>`
+				: "";
+
+			const igHtml = r.instagram
+				? `<a class="icon-btn" href="${escapeHtml(r.instagram)}" target="_blank" rel="noreferrer">&#128247; IG</a>`
+				: "";
+			const fbHtml = r.facebook
+				? `<a class="icon-btn" href="${escapeHtml(r.facebook)}" target="_blank" rel="noreferrer">&#128101; FB</a>`
+				: "";
+
+			const tags = (r.category || "").split(",").map(t => t.trim()).filter(Boolean)
+				.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join(" ");
+
+			const overdue = isOverdue(r);
+			const alertHtml = overdue ? `<span class="alert-dot" title="Pas de contact depuis + de 30 jours"></span>` : "";
+
+			const score = priorityScore(r);
+			const scoreHtml = `<div class="score-bar" title="Score priorité ${score}/5">`
+				+ Array.from({length: 5}, (_, i) => `<div class="score-dot ${i < score ? "on" : ""}"></div>`).join("")
+				+ `</div>`;
+
+			return `
+				<tr>
+					<td>${escapeHtml(r.country || "")}</td>
+					<td><strong>${escapeHtml(r.name || "")}</strong></td>
+					<td>${escapeHtml(r.dates || "")}</td>
+					<td>${escapeHtml(r.city || "")}</td>
+					<td><div class="cell-links">${siteHtml}${mapHtml}</div></td>
+					<td>${escapeHtml(r.attendees || "")}</td>
+					<td>${tags}</td>
+					<td>${contactHtml}</td>
+					<td>${escapeHtml(r.person || "")}</td>
+					<td><div class="cell-social">${igHtml}${fbHtml}</div></td>
+					<td><span class="chip ${statusClass}">${escapeHtml(r.status || "")}</span></td>
+					<td>${escapeHtml(r.budget || "")}</td>
+					<td>${alertHtml}${escapeHtml(r.last || "")}</td>
+					<td>${scoreHtml}</td>
+					<td>${escapeHtml(r.notes || "")}</td>
+					<td>
+						<div class="row">
+							<button class="btn btn-secondary" data-action="edit" data-id="${r.id}">Editer</button>
+							<button class="btn btn-danger" data-action="delete" data-id="${r.id}">Supprimer</button>
+						</div>
+					</td>
+				</tr>
+			`;
+		}
+
+		function attachRowEvents() {
+			document.querySelectorAll("button[data-action='edit']").forEach(btn => {
+				btn.addEventListener("click", () => editRow(btn.dataset.id));
+			});
+			document.querySelectorAll("button[data-action='delete']").forEach(btn => {
+				btn.addEventListener("click", () => deleteRow(btn.dataset.id));
+			});
+		}
+
+		function renderKpis() {
+			const rows = state.rows;
+			els.kTotal.textContent = String(rows.length);
+			els.kToContact.textContent = String(rows.filter(r => r.status === "A contacter").length);
+			els.kDiscuss.textContent = String(rows.filter(r => r.status === "En discussion").length);
+			els.kFollow.textContent = String(rows.filter(r => r.status === "Relance").length);
+			els.kUrgent.textContent = String(rows.filter(r => isOverdue(r)).length);
+		}
+
+		function isOverdue(r) {
+			if (!r.last) return false;
+			const d = new Date(r.last);
+			if (isNaN(d)) return false;
+			const diff = (Date.now() - d.getTime()) / 86400000;
+			return diff > 30 && r.status !== "Refus";
+		}
+
+		function priorityScore(r) {
+			let s = 0;
+			if (r.budget === "Eleve") s += 3;
+			else if (r.budget === "Moyen") s += 2;
+			else if (r.budget === "Bas") s += 1;
+			if (r.status === "En discussion") s += 3;
+			else if (r.status === "Contacte") s += 2;
+			else if (r.status === "Relance") s += 2;
+			else if (r.status === "A contacter") s += 1;
+			if (r.website) s += 1;
+			if (r.person) s += 1;
+			return Math.min(s, 5);
+		}
+
+		function importCsv(e) {
+			const file = e.target.files[0];
+			if (!file) return;
+			const reader = new FileReader();
+			reader.onload = (ev) => {
+				const lines = ev.target.result.split(/\r?\n/).filter(Boolean);
+				if (lines.length < 2) { alert("Fichier CSV vide ou invalide."); return; }
+				const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase().trim());
+				const idx = (name) => headers.indexOf(name);
+				let added = 0;
+				for (let i = 1; i < lines.length; i++) {
+					const cols = parseCsvLine(lines[i]);
+					const name = cols[idx("festival")] || cols[0] || "";
+					if (!name) continue;
+					state.rows.push({
+						id: crypto.randomUUID(),
+						country:   cols[idx("pays")] || "",
+						name:      cols[idx("festival")] || cols[0] || "",
+						dates:     cols[idx("dates")] || "",
+						city:      cols[idx("ville")] || cols[idx("villeregion")] || "",
+						website:   cols[idx("siteofficiel")] || "",
+						attendees: cols[idx("nbparticipants")] || "",
+						category:  cols[idx("categorie")] || "",
+						contact:   cols[idx("contact")] || "",
+						person:    cols[idx("programmation")] || "",
+						instagram: cols[idx("instagram")] || "",
+						facebook:  cols[idx("facebook")] || "",
+						status:    cols[idx("statut")] || "A contacter",
+						budget:    cols[idx("budget")] || "Inconnu",
+						last:      cols[idx("derniercontact")] || "",
+						notes:     cols[idx("notes")] || "",
+						createdAt: new Date().toISOString()
+					});
+					added++;
+				}
+				saveRows();
+				render();
+				alert(`${added} festival(s) importé(s).`);
+			};
+			reader.readAsText(file, "utf-8");
+			e.target.value = "";
+		}
+
+		function parseCsvLine(line) {
+			const result = [];
+			let cur = "", inQ = false;
+			for (let i = 0; i < line.length; i++) {
+				const c = line[i];
+				if (c === '"') {
+					if (inQ && line[i+1] === '"') { cur += '"'; i++; }
+					else inQ = !inQ;
+				} else if (c === ',' && !inQ) {
+					result.push(cur); cur = "";
+				} else {
+					cur += c;
+				}
+			}
+			result.push(cur);
+			return result;
+		}
+
+		function openMap() {
+			const cities = [...new Set(state.rows.map(r => r.city).filter(Boolean))];
+			const query = cities.slice(0, 10).join(";");
+			const url = "https://www.openstreetmap.org/search?query=" + encodeURIComponent(cities[0] || "Europe");
+			els.mapFrame.src = url;
+			els.mapModal.classList.add("open");
+		}
+
+		function statusToClass(status) {
+			if (status === "A contacter") return "s-a";
+			if (status === "Contacte") return "s-b";
+			if (status === "Relance") return "s-c";
+			if (status === "En discussion") return "s-e";
+			return "s-d";
+		}
+
+		function exportCsv() {
+			const headers = [
+				"Pays","Festival","Dates","Ville","SiteOfficiel","NbParticipants","Categorie",
+				"Contact","Programmation","Instagram","Facebook","Statut","Budget","DernierContact","Notes"
+			];
+
+			const lines = state.rows.map(r => [
+				r.country, r.name, r.dates, r.city, r.website, r.attendees, r.category,
+				r.contact, r.person, r.instagram, r.facebook, r.status, r.budget, r.last, r.notes
+			].map(csvCell).join(","));
+
+			const csv = [headers.join(","), ...lines].join("\n");
+			const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+			const url = URL.createObjectURL(blob);
+			const a = document.createElement("a");
+			a.href = url;
+			a.download = `prospection_festivals_${todayIso()}.csv`;
+			document.body.appendChild(a);
+			a.click();
+			a.remove();
+			URL.revokeObjectURL(url);
+		}
+
+		function csvCell(value) {
+			const s = String(value ?? "").replace(/"/g, '""');
+			return `"${s}"`;
+		}
+
+		function renderUpdateDates() {
+			const year = new Date().getFullYear();
+			const now = new Date();
+			const calendar = buildAnnualDates(year);
+			let next = calendar.find(d => d >= stripTime(now));
+			if (!next) next = buildAnnualDates(year + 1)[0];
+
+			els.updateDates.innerHTML = calendar
+				.map(d => {
+					const isNext = sameDate(d, next);
+					return `<span class="date-pill ${isNext ? "next" : ""}">${formatDateFr(d)}</span>`;
+				})
+				.join("");
+
+			els.nextUpdateBadge.textContent = `Prochaine MAJ: ${formatDateFr(next)}`;
+		}
+
+		function buildAnnualDates(year) {
+			return DATES.map(d => new Date(year, d.month - 1, d.day));
+		}
+
+		function sameDate(a, b) {
+			return a.getFullYear() === b.getFullYear()
+				&& a.getMonth() === b.getMonth()
+				&& a.getDate() === b.getDate();
+		}
+
+		function stripTime(d) {
+			return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+		}
+
+		function formatDateFr(d) {
+			return d.toLocaleDateString("fr-FR", {
+				day: "2-digit",
+				month: "short",
+				year: "numeric"
+			});
+		}
+
+		function todayIso() {
+			const d = new Date();
+			const yyyy = d.getFullYear();
+			const mm = String(d.getMonth() + 1).padStart(2, "0");
+			const dd = String(d.getDate()).padStart(2, "0");
+			return `${yyyy}-${mm}-${dd}`;
+		}
+
+		function escapeHtml(s) {
+			return String(s)
+				.replaceAll("&", "&amp;")
+				.replaceAll("<", "&lt;")
+				.replaceAll(">", "&gt;")
+				.replaceAll('"', "&quot;")
+				.replaceAll("'", "&#039;");
+		}
+	</script>
+</body>
+</html>
